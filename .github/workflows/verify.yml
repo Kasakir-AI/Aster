@@ -32,6 +32,7 @@ jobs:
         run: |
           git diff-tree --root -r --check HEAD
           for script in build.sh test.sh scripts/package.sh scripts/macos-notary.sh ci_scripts/ci_post_clone.sh; do bash -n "$script"; done
+          node --check scripts/app-store-submit.mjs
           for plist in Config/*.plist Config/*.entitlements Config/*.xcprivacy; do plutil -lint "$plist"; done
       - name: Build and run tests
         run: ./build.sh

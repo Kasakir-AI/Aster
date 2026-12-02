@@ -1,0 +1,40 @@
+name: Submit to the Mac App Store
+
+# Xcode Cloud builds and uploads each v* tag. This waits for Apple to process that build,
+# then attaches it to the version, fills in What's New from AppStore/WhatsNew.md, and submits it for review.
+# A version with no notes in that file is skipped.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to submit, for example 1.0.7
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-store-submit
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    name: Submit for review
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: Submit the build Xcode Cloud uploaded
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          VERSION: ${{ inputs.version || github.ref_name }}
+        run: node scripts/app-store-submit.mjs "$VERSION" --wait-minutes 120 ${{ github.event_name == 'push' && '--new-build' || '' }}
