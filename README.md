@@ -4,6 +4,9 @@
 
 Aster is a native macOS editor and reader for Markdown. Open a single file or work through a folder of notes. Finder can show a rendered preview when you press Space, even while Aster is closed.
 
+> [!TIP]
+> **Now on the Mac App Store** — [Get Aster Markdown on the Mac App Store](https://apps.apple.com/app/id6838112678) ($4.99) for automatic App Store updates and a direct way to support development. It's the same app as the free GitHub and Homebrew download below.
+
 <img src="Docs/reading.png" width="880" alt="Aster reading a Markdown note">
 
 <img src="Docs/split.png" width="880" alt="Aster with the source and preview side by side">
@@ -22,7 +25,17 @@ Aster works with plain Markdown files on disk. It displays local images from the
 
 ## Install
 
-Aster targets macOS 14 and later on Apple silicon and Intel. Download the DMG from [Releases](https://github.com/Kasakir-AI/Aster/releases), open it, and drag Aster to Applications. A ZIP is also available. Launch Aster once to register its extensions.
+Aster targets macOS 14 and later on Apple silicon and Intel.
+
+### Mac App Store
+
+[Get Aster Markdown on the Mac App Store](https://apps.apple.com/app/id6838112678) ($4.99). It is the same app, updated automatically through the App Store, and buying it directly supports Aster's development.
+
+Keep one edition installed at a time. Both editions use the same app ID and settings, so switching keeps your preferences, recent files, and folder permissions. To switch from Homebrew, run `brew uninstall --cask aster` before you install from the App Store.
+
+### Direct download or Homebrew (free)
+
+Download the DMG from [Releases](https://github.com/Kasakir-AI/Aster/releases), open it, and drag Aster to Applications. A ZIP is also available. Launch Aster once to register its extensions.
 
 You can also install Aster with Homebrew.
 
@@ -35,8 +48,6 @@ If Homebrew reports that the cask is untrusted, run `brew trust --cask kasakir-a
 Run `brew update` and `brew upgrade --cask kasakir-ai/tap/aster` to update.
 
 The release downloads are signed with Developer ID and notarized by Apple.
-
-Aster is also coming to the Mac App Store. Keep one edition installed. Both editions use the same app ID and settings, so a switch keeps your preferences, recent files, and folder permissions. To switch from Homebrew, run `brew uninstall --cask aster` before you install from the App Store.
 
 ### Finder Quick Look
 
@@ -89,7 +100,7 @@ Web links open in your browser. Report a Bug and Request a Feature open GitHub w
 
 ## Support Aster
 
-Aster is free. To support its development, you can [buy me a coffee on Ko-fi](https://ko-fi.com/kasakir), [sponsor on GitHub](https://github.com/sponsors/Kasakir-AI) once or monthly, or star this repository so more people find it.
+Aster is free to download here. To support its development, you can [buy Aster on the Mac App Store](https://apps.apple.com/app/id6838112678). It's the same app, with updates through the App Store. You can also [buy me a coffee on Ko-fi](https://ko-fi.com/kasakir), [sponsor on GitHub](https://github.com/sponsors/Kasakir-AI) once or monthly, or star this repository so more people find it.
 
 ### Sponsors
 

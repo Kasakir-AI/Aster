@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.6
+
+- Restored the **Buy Aster on the Mac App Store** link in Settings → Support now that Aster Markdown is live on the Mac App Store.
+
 ## 1.0.5
 
 - Settings no longer links to the Mac App Store edition. The link returns once Aster is available there.
