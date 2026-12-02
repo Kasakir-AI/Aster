@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The Mac App Store edition now builds in Xcode Cloud. `ci_scripts/ci_post_clone.sh` builds the renderer bundle before Xcode Cloud archives the **Aster App Store** scheme.
+
 ## 1.0.6
 
 - Restored the **Buy Aster on the Mac App Store** link in Settings → Support now that Aster Markdown is live on the Mac App Store.
