@@ -4,8 +4,10 @@
 //   node scripts/app-store-submit.mjs [version] [--dry-run] [--wait-minutes N] [--new-build]
 //
 // Environment: ASC_KEY_ID, ASC_ISSUER_ID, and ASC_PRIVATE_KEY (the .p8 text) or ASC_PRIVATE_KEY_PATH.
-// The version defaults to MARKETING_VERSION in Config/Version.xcconfig. What's New comes from the
-// version's "## X.Y.Z" section in AppStore/WhatsNew.md. A version with no section there is skipped.
+// The version defaults to MARKETING_VERSION in Config/Version.xcconfig. What's New is written from the
+// version's CHANGELOG.md bullets, leaving out bullets marked <!-- not for App Store --> and bullets with
+// code in them. When nothing is left, the version is skipped. A "## X.Y.Z" section in
+// AppStore/WhatsNew.md replaces the generated text.
 // --new-build only accepts a build uploaded after this run started, so a tag push waits for its own
 // Xcode Cloud build instead of picking an earlier build of the same version.
 
@@ -15,6 +17,7 @@ import { readFileSync } from "node:fs";
 const API = "https://api.appstoreconnect.apple.com/v1";
 const APP_ID = process.env.ASC_APP_ID || "6838112678";
 const NOTES = "AppStore/WhatsNew.md";
+const NOT_FOR_STORE = /<!--\s*not for app store\s*-->/i;
 const EDITABLE = new Set(["PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY"]);
 const startedAt = Date.now();
 
@@ -66,20 +69,50 @@ async function api(method, path, body) {
   return json;
 }
 
-function whatsNew() {
-  const notes = readFileSync(NOTES, "utf8");
-  const start = notes.indexOf(`\n## ${version}\n`);
-  if (start < 0) {
-    const message = `${NOTES} has no "## ${version}" section, so ${version} is not submitted to the Mac App Store`;
-    console.log(process.env.GITHUB_ACTIONS ? `::warning::${message}` : message);
-    process.exit(0);
-  }
-  const text = notes.slice(start + 1).split(/\n## /)[0].split("\n").slice(1).join("\n")
+// The body under "## <version>" in a Markdown file, or null when the file has no such heading.
+function sectionOf(file) {
+  const content = `\n${readFileSync(file, "utf8")}`;
+  const start = content.indexOf(`\n## ${version}\n`);
+  return start < 0 ? null : content.slice(start + 1).split(/\n## /)[0].split("\n").slice(1).join("\n");
+}
+
+function plain(markdown) {
+  return markdown
+    .replace(/<!--[\s\S]*?-->/g, "")
     .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-    .replace(/\*\*|__|`/g, "")
-    .replace(/^\s*[-*]\s+/gm, "• ")
+    .replace(/\*\*|__/g, "")
+    .replace(/[ \t]*\n[ \t]+/g, " ")
     .trim();
-  if (!text) fail(`the ${version} section of ${NOTES} is empty`);
+}
+
+function skip(reason) {
+  const message = `${reason}, so ${version} is not submitted to the Mac App Store`;
+  console.log(process.env.GITHUB_ACTIONS ? `::warning::${message}` : message);
+  process.exit(0);
+}
+
+// What's New: the version's section in AppStore/WhatsNew.md when someone wrote one, otherwise the
+// version's CHANGELOG.md bullets that are meant for App Store customers.
+function whatsNew() {
+  let text;
+  const written = sectionOf(NOTES);
+  if (written !== null) {
+    text = plain(written.replace(/^\s*[-*]\s+/gm, "• ")).replace(/`/g, "");
+  } else {
+    const changes = sectionOf("CHANGELOG.md");
+    if (changes === null) fail(`CHANGELOG.md has no "## ${version}" section`);
+    // A bullet is its first line plus the indented lines that continue it.
+    const bullets = changes.split(/\n(?=[-*] )/).filter((item) => /^[-*] /.test(item))
+      .map((item) => {
+        const [first, ...rest] = item.split("\n");
+        const end = rest.findIndex((line) => !/^\s+\S/.test(line));
+        return [first, ...(end < 0 ? rest : rest.slice(0, end))].join("\n").trim();
+      });
+    const forStore = bullets.filter((item) => !NOT_FOR_STORE.test(item) && !item.includes("`"));
+    if (!forStore.length) skip("none of its changelog entries are for App Store customers");
+    text = forStore.map((item) => `• ${plain(item.slice(2))}`).join("\n");
+  }
+  if (!text) fail(`the ${version} App Store notes are empty`);
   const offStore = text.match(/ko-fi|sponsor|homebrew|github|direct download/i);
   if (offStore) fail(`What's New mentions "${offStore[0]}"; App Store notes can't point to other ways to download or pay`);
   if (text.length > 4000) fail(`What's New is ${text.length} characters; the App Store allows 4000`);

@@ -1,11 +1,11 @@
 # What's New in Aster Markdown
 
-The Mac App Store's What's New text for each version. Pushing a release tag submits that version
-for review with the text under its heading. A version without a heading here is not submitted, so
-releases that only change the GitHub and Homebrew download stay off the App Store.
+Pushing a release tag writes the Mac App Store's What's New text from that version's CHANGELOG.md
+bullets. It leaves out bullets marked `<!-- not for App Store -->` (download-only and behind-the-scenes
+changes) and bullets with code in them. When no bullet is left, the version stays off the App Store.
 
-Write for App Store customers. Leave out anything only the download edition has, and never mention
-other places to download Aster or ways to pay.
+To use your own wording for a version, add a heading for it here. That text replaces the generated
+notes. Write for App Store customers, and never mention other places to download Aster or ways to pay.
 
 ## 1.0.6
 

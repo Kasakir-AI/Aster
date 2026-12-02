@@ -1,8 +1,8 @@
 name: Submit to the Mac App Store
 
 # Xcode Cloud builds and uploads each v* tag. This waits for Apple to process that build,
-# then attaches it to the version, fills in What's New from AppStore/WhatsNew.md, and submits it for review.
-# A version with no notes in that file is skipped.
+# then attaches it to the version, writes What's New from CHANGELOG.md (or AppStore/WhatsNew.md), and
+# submits it for review. A release with no changelog entries for App Store customers is skipped.
 on:
   push:
     tags: ['v*']

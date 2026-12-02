@@ -2,9 +2,9 @@
 
 ## Unreleased
 
-- Pushing a release tag now submits the Mac App Store build for review automatically when `AppStore/WhatsNew.md` has notes for that version. The **Submit to the Mac App Store** workflow waits for Xcode Cloud's build, fills in What's New from that file, and submits it. Versions without notes there stay off the App Store.
-- The Mac App Store edition declares that it uses no non-exempt encryption, so App Store Connect stops asking about export compliance on every build.
-- The Mac App Store edition now builds in Xcode Cloud. `ci_scripts/ci_post_clone.sh` builds the renderer bundle before Xcode Cloud archives the **Aster App Store** scheme.
+- Pushing a release tag now submits the Mac App Store build for review automatically. The **Submit to the Mac App Store** workflow waits for Xcode Cloud's build, writes What's New from this changelog, and submits it. Entries marked `<!-- not for App Store -->` and entries with code stay out of the App Store notes, and a release with nothing left for App Store customers isn't submitted. `AppStore/WhatsNew.md` can replace the generated text for a version.
+- The Mac App Store edition declares that it uses no non-exempt encryption, so App Store Connect stops asking about export compliance on every build. <!-- not for App Store -->
+- The Mac App Store edition now builds in Xcode Cloud. `ci_scripts/ci_post_clone.sh` builds the renderer bundle before Xcode Cloud archives the **Aster App Store** scheme. <!-- not for App Store -->
 
 ## 1.0.6
 
