@@ -2,7 +2,9 @@
 
 # Aster
 
-Aster is a native macOS editor and reader for Markdown. Open a single file or work through a folder of notes. Finder can show a rendered preview when you press Space, even while Aster is closed.
+Aster is a native macOS editor and reader for Markdown notes. Write with the source and preview side by side, work through a folder of notes with wikilinks, backlinks and a link map, and export to PDF or HTML. Math, Mermaid diagrams and highlighted code render offline.
+
+Aster also adds its own Finder preview: press Space on a note to see it with math, highlighted code, tables and task lists, even while Aster is closed.
 
 > [!TIP]
 > **Now on the Mac App Store** — [Get Aster Markdown on the Mac App Store](https://apps.apple.com/app/id6838112678) ($4.99) for automatic App Store updates and a direct way to support development. It's the same app as the free GitHub and Homebrew download below.
@@ -52,6 +54,8 @@ The release downloads are signed with Developer ID and notarized by Apple.
 ### Finder Quick Look
 
 In Finder, select a Markdown file and press Space. If Finder shows raw text, look for **Aster Markdown Preview** under **System Settings → General → Login Items & Extensions → Quick Look**. Check for another enabled Markdown preview provider if Finder still shows a different preview.
+
+macOS 27.3 and later include a basic built-in Markdown preview. Aster's preview adds math, highlighted code, tables, task lists and front matter in Aster's theme. If Finder shows the plain macOS preview, make sure **Aster Markdown Preview** is turned on in the same settings pane.
 
 Finder Quick Look renders math and images stored in the same folder as the note. Mermaid blocks stay as source. Open the file in Aster to see the diagram.
 
